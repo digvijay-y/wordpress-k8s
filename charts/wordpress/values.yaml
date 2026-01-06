@@ -1,0 +1,13 @@
+replicaCount: 2
+
+images:
+  nginx: ydigvijay/wp-nginx:latest
+  wordpress: ydigvijay/wp-wordpress:latest
+  mysql: ydigvijay/wp-mysql:latest
+
+persistence:
+  storageClass: standard
+  wordpress:
+    size: 5Gi
+  mysql:
+    size: 5Gi

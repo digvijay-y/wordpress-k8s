@@ -1,0 +1,45 @@
+apiVersion: v1
+kind: PersistentVolume
+metadata:
+  name: {{ .Release.Name }}-wordpress-pv
+spec:
+  capacity:
+    storage: {{ .Values.persistence.wordpress.size }}
+  accessModes:
+    - ReadWriteMany
+  hostPath:
+    path: /mnt/wordpress
+---
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: {{ .Release.Name }}-wordpress-pvc
+spec:
+  accessModes:
+    - ReadWriteMany
+  resources:
+    requests:
+      storage: {{ .Values.persistence.wordpress.size }}
+---
+apiVersion: v1
+kind: PersistentVolume
+metadata:
+  name: {{ .Release.Name }}-mysql-pv
+spec:
+  capacity:
+    storage: {{ .Values.persistence.mysql.size }}
+  accessModes:
+    - ReadWriteOnce
+  hostPath:
+    path: /mnt/mysql
+---
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: {{ .Release.Name }}-mysql-pvc
+spec:
+  accessModes:
+    - ReadWriteOnce
+  resources:
+    requests:
+      storage: {{ .Values.persistence.mysql.size }}
